@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoSavor - Digital Menu & Cafe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-mug-hot"></i> Neo<span>Savor</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#all" class="active category-btn" onclick="filterMenu('all')">Semua</a>
+            <a href="#coffee" class="category-btn" onclick="filterMenu('coffee')">Kopi</a>
+            <a href="#non-coffee" class="category-btn" onclick="filterMenu('non-coffee')">Non-Kopi</a>
+            <a href="#food" class="category-btn" onclick="filterMenu('food')">Makanan</a>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            <i class="fa-solid fa-basket-shopping"></i>
+            <span class="cart-count">0</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Rasakan Sensasi Rasa <br>Di Setiap Senggangan</h1>
+            <p>Pesan langsung dari mejamu dengan cepat, higienis, dan tanpa antre.</p>
+            <a href="#menu-container" class="btn-explore">Lihat Menu <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+    </section>
+
+    <main class="menu-section" id="menu-container">
+        <h2 class="section-title">Menu Utama Kami</h2>
+        
+        <div class="menu-grid">
+            <div class="menu-card" data-category="coffee">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=500" alt="Espresso">
+                    <span class="badge">Best Seller</span>
+                </div>
+                <div class="card-info">
+                    <h3>Caramel Macchiato</h3>
+                    <p class="description">Paduan espresso premium, susu segar, dan sirup karamel gurih.</p>
+                    <div class="card-footer">
+                        <span class="price">Rp 35.000</span>
+                        <button class="btn-add" onclick="addToCart('Caramel Macchiato', 35000)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="coffee">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fc9f?auto=format&fit=crop&q=80&w=500" alt="Iced Latte">
+                </div>
+                <div class="card-info">
+                    <h3>Iced Vanilla Latte</h3>
+                    <p class="description">Espresso double shot dengan susu dingin dan ekstrak vanila alami.</p>
+                    <div class="card-footer">
+                        <span class="price">Rp 32.000</span>
+                        <button class="btn-add" onclick="addToCart('Iced Vanilla Latte', 32000)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="non-coffee">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1534706936160-d5ee67737249?auto=format&fit=crop&q=80&w=500" alt="Matcha">
+                </div>
+                <div class="card-info">
+                    <h3>Kyoto Matcha Latte</h3>
+                    <p class="description">Matcha otentik Jepang berpadu dengan kelembutan susu full cream.</p>
+                    <div class="card-footer">
+                        <span class="price">Rp 38.000</span>
+                        <button class="btn-add" onclick="addToCart('Kyoto Matcha Latte', 38000)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="food">
+                <div class="card-image">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=500" alt="Croissant">
+                    <span class="badge">Baru</span>
+                </div>
+                <div class="card-info">
+                    <h3>Butter Croissant</h3>
+                    <p class="description">Pastry renyah khas Prancis dengan aroma butter yang menggoda.</p>
+                    <div class="card-footer">
+                        <span class="price">Rp 28.000</span>
+                        <button class="btn-add" onclick="addToCart('Butter Croissant', 28000)"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Pesanan Saya</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-msg">Keranjang masih kosong.</p>
+        </div>
+        <div class="cart-footer-panel">
+            <div class="total-container">
+                <span>Total:</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutAlert()">Pesan Sekarang</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        
+        function toggleCart() {
+            document.getElementById('cartSidebar').classList.toggle('active');
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateCart();
+            
+            // Efek animasi pop pada icon keranjang
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.classList.add('bump');
+            setTimeout(() => cartIcon.classList.remove('bump'), 300);
+        }
+
+        function updateCart() {
+            const cartCount = document.querySelector('.cart-count');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            cartCount.innerText = cart.length;
+            
+            if(cart.length === 0) {
+                cartItems.innerHTML = '<p class="empty-msg">Keranjang masih kosong.</p>';
+                cartTotal.innerText = 'Rp 0';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div>
+                        <h4>${item.name}</h4>
+                        <small>Rp ${item.price.toLocaleString('id-ID')}</small>
+                    </div>
+                    <i class="fa-solid fa-trash-can" onclick="removeItem(${index})"></i>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                    setTimeout(() => card.style.opacity = '1', 50);
+                } else {
+                    card.style.opacity = '0';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        }
+
+        function checkoutAlert() {
+            if(cart.length === 0) return alert('Keranjangmu masih kosong!');
+            alert('Pesananmu berhasil diproses! Silakan tunggu di mejamu.');
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+    </script>
+</body>
+</html>
